@@ -78,14 +78,14 @@ const questions = [
     choices: [
       "To ensure only one thread executes all four tasks.",
       "To restrict the parallel region to one thread.",
-      "To ensure only one thread generates the four tasks, while other threads may execute them.",
+      "To have one thread create the four tasks, which any thread in the team—including the creator—may execute.",
       "To force tasks to finish in numerical order."
     ],
     correct: 2,
-    explanation: "Without single, every thread in the parallel region would run the task-creation loop. single limits task generation to one thread, not task execution."
+    explanation: "Without single, every thread would run the task-creation loop. The single directive lets one thread create the tasks, but any available thread—including that same thread—can execute them."
   },
   {
-    prompt: "In this code, when is it safe for threads to execute the statement after the <code>single</code> region?",
+    prompt: "In this code, when is it safe for threads to execute the next statement after the <code>single</code> region?",
     code: `#pragma omp parallel\n{\n    #pragma omp single\n    {\n        for (int i = 0; i < 4; i++)\n        {\n            #pragma omp task firstprivate(i)\n            DoWork(i);\n        }\n    }\n    // Continue here\n}`,
     choices: [
       "As soon as the single thread creates the fourth task, even if tasks are still running.",
